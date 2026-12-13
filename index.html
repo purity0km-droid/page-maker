@@ -79,7 +79,7 @@
   });
   const keys = async (mode, fn) => {
     const db = await idb();
-    return new Promise((ok, ng) => { const t = db.transaction("keys", mode), r = fn(t.objectStore("keys")); t.oncomplete = () => ok(r && r.result); t.onerror = () => ng(t.error); });
+    return new Promise((ok, ng) => { const t = db.transaction("keys", mode), r = fn(t.objectStore("keys")); t.oncomplete = () => ok(r && r.result); t.onerror = () => ng(t.error); t.onabort = () => ng(t.error || new Error("abort")); });
   };
 
   // kit.bin: "UKIT1"・回数（4 バイト）・塩（16）・iv（12）・暗号（AES-GCM）
